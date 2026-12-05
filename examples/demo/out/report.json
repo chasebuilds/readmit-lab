@@ -1,0 +1,1948 @@
+{
+  "org": "Synthetic Health Network (fictional)",
+  "as_of": "2026-11-30",
+  "note": "Synthetic data only. Flags are for review; this is not a CMS-compliant or clinically validated measure.",
+  "policy": {
+    "window_days": 30,
+    "min_age": 18,
+    "min_cell": 11,
+    "ci_level": 0.95,
+    "ridge": 1.0,
+    "shrinkage": 5.0,
+    "index_exclude": [
+      "expired",
+      "ama",
+      "transfer_out"
+    ],
+    "cohorts": {
+      "AMI": [
+        "I21",
+        "I22"
+      ],
+      "HF": [
+        "I50",
+        "I110",
+        "I130",
+        "I132"
+      ],
+      "PNEUMONIA": [
+        "J12",
+        "J13",
+        "J14",
+        "J15",
+        "J16",
+        "J17",
+        "J18"
+      ],
+      "COPD": [
+        "J41",
+        "J42",
+        "J43",
+        "J44"
+      ],
+      "CABG": [
+        "I25"
+      ],
+      "THA_TKA": [
+        "M16",
+        "M17",
+        "Z966"
+      ]
+    },
+    "window_end": "2026-11-15"
+  },
+  "totals": {
+    "encounters_read": 3798,
+    "encounters_excluded": 26,
+    "encounters_used": 3772,
+    "flags": 46,
+    "stays": 3655,
+    "chained_stays": 117,
+    "index_stays": 3418,
+    "readmissions": 644,
+    "readmission_rate": 0.188414,
+    "planned_skipped": 181,
+    "excluded_as_index": 237,
+    "facilities": 7
+  },
+  "not_index": {
+    "ama": 69,
+    "expired": 110,
+    "transfer_out": 30,
+    "censored": 28
+  },
+  "flags_by_rule": {
+    "RL001": 6,
+    "RL002": 5,
+    "RL003": 4,
+    "RL004": 8,
+    "RL005": 5,
+    "RL006": 3,
+    "RL007": 5,
+    "RL008": 4,
+    "RL009": 3,
+    "RL010": 3
+  },
+  "facilities": [
+    {
+      "facility": "Alder Valley Regional",
+      "group": "ALL",
+      "suppressed": false,
+      "n_index": 925,
+      "n_index_display": "925",
+      "observed": 163,
+      "expected": 177.337296,
+      "rate": 0.176216,
+      "rate_ci": [
+        0.153016,
+        0.202094
+      ],
+      "expected_rate": 0.191716,
+      "oe": 0.919152,
+      "oe_ci": [
+        0.798141,
+        1.054133
+      ],
+      "err_style": 0.921369,
+      "excess": -14.337296,
+      "adjusted_rate": 0.173181,
+      "signal": "no clear difference"
+    },
+    {
+      "facility": "Birchwood General",
+      "group": "ALL",
+      "suppressed": false,
+      "n_index": 764,
+      "n_index_display": "764",
+      "observed": 178,
+      "expected": 137.065099,
+      "rate": 0.232984,
+      "rate_ci": [
+        0.20439,
+        0.26425
+      ],
+      "expected_rate": 0.179405,
+      "oe": 1.298653,
+      "oe_ci": [
+        1.139268,
+        1.47293
+      ],
+      "err_style": 1.288142,
+      "excess": 40.934901,
+      "adjusted_rate": 0.244685,
+      "signal": "above expected"
+    },
+    {
+      "facility": "Cedar Point Medical",
+      "group": "ALL",
+      "suppressed": false,
+      "n_index": 539,
+      "n_index_display": "539",
+      "observed": 65,
+      "expected": 96.719789,
+      "rate": 0.120594,
+      "rate_ci": [
+        0.095753,
+        0.150805
+      ],
+      "expected_rate": 0.179443,
+      "oe": 0.672044,
+      "oe_ci": [
+        0.533609,
+        0.840404
+      ],
+      "err_style": 0.688165,
+      "excess": -31.719789,
+      "adjusted_rate": 0.126623,
+      "signal": "below expected"
+    },
+    {
+      "facility": "Dunmore Community",
+      "group": "ALL",
+      "suppressed": false,
+      "n_index": 486,
+      "n_index_display": "486",
+      "observed": 86,
+      "expected": 93.121222,
+      "rate": 0.176955,
+      "rate_ci": [
+        0.145597,
+        0.213379
+      ],
+      "expected_rate": 0.191607,
+      "oe": 0.923527,
+      "oe_ci": [
+        0.759874,
+        1.113625
+      ],
+      "err_style": 0.927424,
+      "excess": -7.121222,
+      "adjusted_rate": 0.174006,
+      "signal": "no clear difference"
+    },
+    {
+      "facility": "Eastgate Heart Institute",
+      "group": "ALL",
+      "suppressed": false,
+      "n_index": 406,
+      "n_index_display": "406",
+      "observed": 95,
+      "expected": 82.27111,
+      "rate": 0.23399,
+      "rate_ci": [
+        0.19542,
+        0.277547
+      ],
+      "expected_rate": 0.202638,
+      "oe": 1.154719,
+      "oe_ci": [
+        0.964378,
+        1.369669
+      ],
+      "err_style": 1.145855,
+      "excess": 12.72889,
+      "adjusted_rate": 0.217566,
+      "signal": "no clear difference"
+    },
+    {
+      "facility": "Fernhill Memorial",
+      "group": "ALL",
+      "suppressed": false,
+      "n_index": 180,
+      "n_index_display": "180",
+      "observed": 31,
+      "expected": 33.640126,
+      "rate": 0.172222,
+      "rate_ci": [
+        0.124064,
+        0.234079
+      ],
+      "expected_rate": 0.18689,
+      "oe": 0.921519,
+      "oe_ci": [
+        0.663836,
+        1.252497
+      ],
+      "err_style": 0.931674,
+      "excess": -2.640126,
+      "adjusted_rate": 0.173627,
+      "signal": "no clear difference"
+    },
+    {
+      "facility": "Granite Ridge Clinic",
+      "group": "ALL",
+      "suppressed": false,
+      "n_index": 118,
+      "n_index_display": "118",
+      "observed": 26,
+      "expected": 23.845357,
+      "rate": 0.220339,
+      "rate_ci": [
+        0.155035,
+        0.303278
+      ],
+      "expected_rate": 0.202079,
+      "oe": 1.090359,
+      "oe_ci": [
+        0.767198,
+        1.500785
+      ],
+      "err_style": 1.074696,
+      "excess": 2.154643,
+      "adjusted_rate": 0.205439,
+      "signal": "no clear difference"
+    },
+    {
+      "facility": "Alder Valley Regional",
+      "group": "AMI",
+      "suppressed": false,
+      "n_index": 51,
+      "n_index_display": "51",
+      "observed": 11,
+      "expected": 9.188093,
+      "rate": 0.215686,
+      "rate_ci": [
+        0.124939,
+        0.346264
+      ],
+      "expected_rate": 0.180159,
+      "oe": 1.197202,
+      "oe_ci": [
+        0.693496,
+        1.921992
+      ],
+      "err_style": 1.127706,
+      "excess": 1.811907,
+      "adjusted_rate": 0.206076,
+      "signal": "no clear difference"
+    },
+    {
+      "facility": "Birchwood General",
+      "group": "AMI",
+      "suppressed": false,
+      "n_index": 51,
+      "n_index_display": "51",
+      "observed": 12,
+      "expected": 9.105224,
+      "rate": 0.235294,
+      "rate_ci": [
+        0.140049,
+        0.367622
+      ],
+      "expected_rate": 0.178534,
+      "oe": 1.317925,
+      "oe_ci": [
+        0.784442,
+        2.059118
+      ],
+      "err_style": 1.205227,
+      "excess": 2.894776,
+      "adjusted_rate": 0.226856,
+      "signal": "no clear difference"
+    },
+    {
+      "facility": "Cedar Point Medical",
+      "group": "AMI",
+      "suppressed": false,
+      "n_index": 30,
+      "n_index_display": "30",
+      "observed": 1,
+      "expected": 4.822544,
+      "rate": 0.033333,
+      "rate_ci": [
+        0.005909,
+        0.166704
+      ],
+      "expected_rate": 0.160751,
+      "oe": 0.207359,
+      "oe_ci": [
+        0.036756,
+        1.037029
+      ],
+      "err_style": 0.61084,
+      "excess": -3.822544,
+      "adjusted_rate": 0.035693,
+      "signal": "no clear difference"
+    },
+    {
+      "facility": "Dunmore Community",
+      "group": "AMI",
+      "suppressed": false,
+      "n_index": 40,
+      "n_index_display": "40",
+      "observed": 6,
+      "expected": 6.867218,
+      "rate": 0.15,
+      "rate_ci": [
+        0.070612,
+        0.290723
+      ],
+      "expected_rate": 0.17168,
+      "oe": 0.873716,
+      "oe_ci": [
+        0.411298,
+        1.693397
+      ],
+      "err_style": 0.926923,
+      "excess": -0.867218,
+      "adjusted_rate": 0.150394,
+      "signal": "no clear difference"
+    },
+    {
+      "facility": "Eastgate Heart Institute",
+      "group": "AMI",
+      "suppressed": false,
+      "n_index": 53,
+      "n_index_display": "53",
+      "observed": 9,
+      "expected": 8.121362,
+      "rate": 0.169811,
+      "rate_ci": [
+        0.091999,
+        0.292253
+      ],
+      "expected_rate": 0.153233,
+      "oe": 1.108188,
+      "oe_ci": [
+        0.600388,
+        1.907241
+      ],
+      "err_style": 1.066962,
+      "excess": 0.878638,
+      "adjusted_rate": 0.190754,
+      "signal": "no clear difference"
+    },
+    {
+      "facility": "Fernhill Memorial",
+      "group": "AMI",
+      "suppressed": true,
+      "n_index": null,
+      "n_index_display": "<11",
+      "observed": null,
+      "expected": null,
+      "rate": null,
+      "rate_ci": null,
+      "expected_rate": null,
+      "oe": null,
+      "oe_ci": null,
+      "err_style": null,
+      "excess": null,
+      "adjusted_rate": null,
+      "signal": "suppressed"
+    },
+    {
+      "facility": "Granite Ridge Clinic",
+      "group": "AMI",
+      "suppressed": false,
+      "n_index": 11,
+      "n_index_display": "11",
+      "observed": 2,
+      "expected": 2.68009,
+      "rate": 0.181818,
+      "rate_ci": [
+        0.051368,
+        0.476981
+      ],
+      "expected_rate": 0.243645,
+      "oe": 0.746244,
+      "oe_ci": [
+        0.21083,
+        1.957691
+      ],
+      "err_style": 0.911448,
+      "excess": -0.68009,
+      "adjusted_rate": 0.128452,
+      "signal": "no clear difference"
+    },
+    {
+      "facility": "Alder Valley Regional",
+      "group": "HF",
+      "suppressed": false,
+      "n_index": 154,
+      "n_index_display": "154",
+      "observed": 51,
+      "expected": 45.252202,
+      "rate": 0.331169,
+      "rate_ci": [
+        0.261742,
+        0.408814
+      ],
+      "expected_rate": 0.293845,
+      "oe": 1.127017,
+      "oe_ci": [
+        0.890747,
+        1.391254
+      ],
+      "err_style": 1.114379,
+      "excess": 5.747798,
+      "adjusted_rate": 0.329471,
+      "signal": "no clear difference"
+    },
+    {
+      "facility": "Birchwood General",
+      "group": "HF",
+      "suppressed": false,
+      "n_index": 90,
+      "n_index_display": "90",
+      "observed": 26,
+      "expected": 25.144058,
+      "rate": 0.288889,
+      "rate_ci": [
+        0.205421,
+        0.38964
+      ],
+      "expected_rate": 0.279378,
+      "oe": 1.034042,
+      "oe_ci": [
+        0.73528,
+        1.394669
+      ],
+      "err_style": 1.028395,
+      "excess": 0.855942,
+      "adjusted_rate": 0.30229,
+      "signal": "no clear difference"
+    },
+    {
+      "facility": "Cedar Point Medical",
+      "group": "HF",
+      "suppressed": false,
+      "n_index": 69,
+      "n_index_display": "69",
+      "observed": 11,
+      "expected": 20.795119,
+      "rate": 0.15942,
+      "rate_ci": [
+        0.091418,
+        0.263345
+      ],
+      "expected_rate": 0.301379,
+      "oe": 0.52897,
+      "oe_ci": [
+        0.303334,
+        0.873801
+      ],
+      "err_style": 0.620272,
+      "excess": -9.795119,
+      "adjusted_rate": 0.154638,
+      "signal": "below expected"
+    },
+    {
+      "facility": "Dunmore Community",
+      "group": "HF",
+      "suppressed": false,
+      "n_index": 69,
+      "n_index_display": "69",
+      "observed": 16,
+      "expected": 19.040739,
+      "rate": 0.231884,
+      "rate_ci": [
+        0.148079,
+        0.343968
+      ],
+      "expected_rate": 0.275953,
+      "oe": 0.840304,
+      "oe_ci": [
+        0.53661,
+        1.246476
+      ],
+      "err_style": 0.873517,
+      "excess": -3.040739,
+      "adjusted_rate": 0.245653,
+      "signal": "no clear difference"
+    },
+    {
+      "facility": "Eastgate Heart Institute",
+      "group": "HF",
+      "suppressed": false,
+      "n_index": 73,
+      "n_index_display": "73",
+      "observed": 30,
+      "expected": 23.949851,
+      "rate": 0.410959,
+      "rate_ci": [
+        0.305313,
+        0.525508
+      ],
+      "expected_rate": 0.32808,
+      "oe": 1.252617,
+      "oe_ci": [
+        0.930604,
+        1.601766
+      ],
+      "err_style": 1.208987,
+      "excess": 6.050149,
+      "adjusted_rate": 0.366189,
+      "signal": "no clear difference"
+    },
+    {
+      "facility": "Fernhill Memorial",
+      "group": "HF",
+      "suppressed": false,
+      "n_index": 27,
+      "n_index_display": "27",
+      "observed": 6,
+      "expected": 7.49578,
+      "rate": 0.222222,
+      "rate_ci": [
+        0.106072,
+        0.407569
+      ],
+      "expected_rate": 0.277621,
+      "oe": 0.80045,
+      "oe_ci": [
+        0.382076,
+        1.468076
+      ],
+      "err_style": 0.880297,
+      "excess": -1.49578,
+      "adjusted_rate": 0.234003,
+      "signal": "no clear difference"
+    },
+    {
+      "facility": "Granite Ridge Clinic",
+      "group": "HF",
+      "suppressed": false,
+      "n_index": 14,
+      "n_index_display": "14",
+      "observed": 5,
+      "expected": 3.322251,
+      "rate": 0.357143,
+      "rate_ci": [
+        0.163447,
+        0.612356
+      ],
+      "expected_rate": 0.237304,
+      "oe": 1.505004,
+      "oe_ci": [
+        0.688769,
+        2.580474
+      ],
+      "err_style": 1.201598,
+      "excess": 1.677749,
+      "adjusted_rate": 0.439971,
+      "signal": "no clear difference"
+    },
+    {
+      "facility": "Alder Valley Regional",
+      "group": "PNEUMONIA",
+      "suppressed": false,
+      "n_index": 100,
+      "n_index_display": "100",
+      "observed": 27,
+      "expected": 29.175998,
+      "rate": 0.27,
+      "rate_ci": [
+        0.192696,
+        0.364321
+      ],
+      "expected_rate": 0.29176,
+      "oe": 0.925418,
+      "oe_ci": [
+        0.66046,
+        1.248702
+      ],
+      "err_style": 0.93633,
+      "excess": -2.175998,
+      "adjusted_rate": 0.260419,
+      "signal": "no clear difference"
+    },
+    {
+      "facility": "Birchwood General",
+      "group": "PNEUMONIA",
+      "suppressed": false,
+      "n_index": 98,
+      "n_index_display": "98",
+      "observed": 29,
+      "expected": 26.363506,
+      "rate": 0.295918,
+      "rate_ci": [
+        0.214632,
+        0.392601
+      ],
+      "expected_rate": 0.269015,
+      "oe": 1.100005,
+      "oe_ci": [
+        0.797842,
+        1.459399
+      ],
+      "err_style": 1.084062,
+      "excess": 2.636494,
+      "adjusted_rate": 0.309549,
+      "signal": "no clear difference"
+    },
+    {
+      "facility": "Cedar Point Medical",
+      "group": "PNEUMONIA",
+      "suppressed": false,
+      "n_index": 71,
+      "n_index_display": "71",
+      "observed": 16,
+      "expected": 19.594447,
+      "rate": 0.225352,
+      "rate_ci": [
+        0.143747,
+        0.335152
+      ],
+      "expected_rate": 0.275978,
+      "oe": 0.816558,
+      "oe_ci": [
+        0.520863,
+        1.214414
+      ],
+      "err_style": 0.853851,
+      "excess": -3.594447,
+      "adjusted_rate": 0.229785,
+      "signal": "no clear difference"
+    },
+    {
+      "facility": "Dunmore Community",
+      "group": "PNEUMONIA",
+      "suppressed": false,
+      "n_index": 55,
+      "n_index_display": "55",
+      "observed": 15,
+      "expected": 15.214165,
+      "rate": 0.272727,
+      "rate_ci": [
+        0.172808,
+        0.402322
+      ],
+      "expected_rate": 0.276621,
+      "oe": 0.985923,
+      "oe_ci": [
+        0.624708,
+        1.454415
+      ],
+      "err_style": 0.989405,
+      "excess": -0.214165,
+      "adjusted_rate": 0.277446,
+      "signal": "no clear difference"
+    },
+    {
+      "facility": "Eastgate Heart Institute",
+      "group": "PNEUMONIA",
+      "suppressed": false,
+      "n_index": 44,
+      "n_index_display": "44",
+      "observed": 15,
+      "expected": 12.991747,
+      "rate": 0.340909,
+      "rate_ci": [
+        0.218758,
+        0.488609
+      ],
+      "expected_rate": 0.295267,
+      "oe": 1.154579,
+      "oe_ci": [
+        0.740883,
+        1.654803
+      ],
+      "err_style": 1.111621,
+      "excess": 2.008253,
+      "adjusted_rate": 0.324907,
+      "signal": "no clear difference"
+    },
+    {
+      "facility": "Fernhill Memorial",
+      "group": "PNEUMONIA",
+      "suppressed": false,
+      "n_index": 15,
+      "n_index_display": "15",
+      "observed": 5,
+      "expected": 4.353544,
+      "rate": 0.333333,
+      "rate_ci": [
+        0.151763,
+        0.582865
+      ],
+      "expected_rate": 0.290236,
+      "oe": 1.14849,
+      "oe_ci": [
+        0.522896,
+        2.008242
+      ],
+      "err_style": 1.069114,
+      "excess": 0.646456,
+      "adjusted_rate": 0.323193,
+      "signal": "no clear difference"
+    },
+    {
+      "facility": "Granite Ridge Clinic",
+      "group": "PNEUMONIA",
+      "suppressed": false,
+      "n_index": 15,
+      "n_index_display": "15",
+      "observed": 5,
+      "expected": 4.306595,
+      "rate": 0.333333,
+      "rate_ci": [
+        0.151763,
+        0.582865
+      ],
+      "expected_rate": 0.287106,
+      "oe": 1.16101,
+      "oe_ci": [
+        0.528596,
+        2.030135
+      ],
+      "err_style": 1.074507,
+      "excess": 0.693405,
+      "adjusted_rate": 0.326716,
+      "signal": "no clear difference"
+    },
+    {
+      "facility": "Alder Valley Regional",
+      "group": "COPD",
+      "suppressed": false,
+      "n_index": 103,
+      "n_index_display": "103",
+      "observed": 23,
+      "expected": 26.540071,
+      "rate": 0.223301,
+      "rate_ci": [
+        0.153658,
+        0.312842
+      ],
+      "expected_rate": 0.257671,
+      "oe": 0.866614,
+      "oe_ci": [
+        0.596334,
+        1.214115
+      ],
+      "err_style": 0.88776,
+      "excess": -3.540071,
+      "adjusted_rate": 0.225965,
+      "signal": "no clear difference"
+    },
+    {
+      "facility": "Birchwood General",
+      "group": "COPD",
+      "suppressed": false,
+      "n_index": 87,
+      "n_index_display": "87",
+      "observed": 36,
+      "expected": 23.814456,
+      "rate": 0.413793,
+      "rate_ci": [
+        0.316093,
+        0.518784
+      ],
+      "expected_rate": 0.273729,
+      "oe": 1.511687,
+      "oe_ci": [
+        1.154765,
+        1.895244
+      ],
+      "err_style": 1.422897,
+      "excess": 12.185544,
+      "adjusted_rate": 0.394165,
+      "signal": "above expected"
+    },
+    {
+      "facility": "Cedar Point Medical",
+      "group": "COPD",
+      "suppressed": false,
+      "n_index": 43,
+      "n_index_display": "43",
+      "observed": 3,
+      "expected": 9.735048,
+      "rate": 0.069767,
+      "rate_ci": [
+        0.024012,
+        0.18609
+      ],
+      "expected_rate": 0.226396,
+      "oe": 0.308165,
+      "oe_ci": [
+        0.10606,
+        0.821965
+      ],
+      "err_style": 0.542923,
+      "excess": -6.735048,
+      "adjusted_rate": 0.080352,
+      "signal": "below expected"
+    },
+    {
+      "facility": "Dunmore Community",
+      "group": "COPD",
+      "suppressed": false,
+      "n_index": 45,
+      "n_index_display": "45",
+      "observed": 7,
+      "expected": 11.199479,
+      "rate": 0.155556,
+      "rate_ci": [
+        0.077454,
+        0.287839
+      ],
+      "expected_rate": 0.248877,
+      "oe": 0.625029,
+      "oe_ci": [
+        0.311215,
+        1.15655
+      ],
+      "err_style": 0.740765,
+      "excess": -4.199479,
+      "adjusted_rate": 0.162973,
+      "signal": "no clear difference"
+    },
+    {
+      "facility": "Eastgate Heart Institute",
+      "group": "COPD",
+      "suppressed": false,
+      "n_index": 29,
+      "n_index_display": "29",
+      "observed": 9,
+      "expected": 7.543461,
+      "rate": 0.310345,
+      "rate_ci": [
+        0.172756,
+        0.492301
+      ],
+      "expected_rate": 0.260119,
+      "oe": 1.193086,
+      "oe_ci": [
+        0.664142,
+        1.892598
+      ],
+      "err_style": 1.116119,
+      "excess": 1.456539,
+      "adjusted_rate": 0.311091,
+      "signal": "no clear difference"
+    },
+    {
+      "facility": "Fernhill Memorial",
+      "group": "COPD",
+      "suppressed": false,
+      "n_index": 23,
+      "n_index_display": "23",
+      "observed": 7,
+      "expected": 6.030398,
+      "rate": 0.304348,
+      "rate_ci": [
+        0.15604,
+        0.508658
+      ],
+      "expected_rate": 0.262191,
+      "oe": 1.160786,
+      "oe_ci": [
+        0.595139,
+        1.940025
+      ],
+      "err_style": 1.087903,
+      "excess": 0.969602,
+      "adjusted_rate": 0.302669,
+      "signal": "no clear difference"
+    },
+    {
+      "facility": "Granite Ridge Clinic",
+      "group": "COPD",
+      "suppressed": false,
+      "n_index": 19,
+      "n_index_display": "19",
+      "observed": 6,
+      "expected": 6.137087,
+      "rate": 0.315789,
+      "rate_ci": [
+        0.153644,
+        0.539896
+      ],
+      "expected_rate": 0.323005,
+      "oe": 0.977663,
+      "oe_ci": [
+        0.475671,
+        1.671481
+      ],
+      "err_style": 0.987691,
+      "excess": -0.137087,
+      "adjusted_rate": 0.254921,
+      "signal": "no clear difference"
+    },
+    {
+      "facility": "Alder Valley Regional",
+      "group": "CABG",
+      "suppressed": false,
+      "n_index": 24,
+      "n_index_display": "24",
+      "observed": 1,
+      "expected": 1.854852,
+      "rate": 0.041667,
+      "rate_ci": [
+        0.007393,
+        0.202418
+      ],
+      "expected_rate": 0.077286,
+      "oe": 0.539127,
+      "oe_ci": [
+        0.095664,
+        2.619095
+      ],
+      "err_style": 0.875292,
+      "excess": -0.854852,
+      "adjusted_rate": 0.043713,
+      "signal": "no clear difference"
+    },
+    {
+      "facility": "Birchwood General",
+      "group": "CABG",
+      "suppressed": false,
+      "n_index": 20,
+      "n_index_display": "20",
+      "observed": 1,
+      "expected": 1.931582,
+      "rate": 0.05,
+      "rate_ci": [
+        0.008881,
+        0.236131
+      ],
+      "expected_rate": 0.096579,
+      "oe": 0.51771,
+      "oe_ci": [
+        0.09196,
+        2.444951
+      ],
+      "err_style": 0.865603,
+      "excess": -0.931582,
+      "adjusted_rate": 0.041977,
+      "signal": "no clear difference"
+    },
+    {
+      "facility": "Cedar Point Medical",
+      "group": "CABG",
+      "suppressed": false,
+      "n_index": 17,
+      "n_index_display": "17",
+      "observed": 1,
+      "expected": 1.083482,
+      "rate": 0.058824,
+      "rate_ci": [
+        0.01046,
+        0.26982
+      ],
+      "expected_rate": 0.063734,
+      "oe": 0.92295,
+      "oe_ci": [
+        0.164125,
+        4.233523
+      ],
+      "err_style": 0.986277,
+      "excess": -0.083482,
+      "adjusted_rate": 0.074834,
+      "signal": "no clear difference"
+    },
+    {
+      "facility": "Dunmore Community",
+      "group": "CABG",
+      "suppressed": false,
+      "n_index": 14,
+      "n_index_display": "14",
+      "observed": 2,
+      "expected": 0.898777,
+      "rate": 0.142857,
+      "rate_ci": [
+        0.040094,
+        0.399414
+      ],
+      "expected_rate": 0.064198,
+      "oe": 2.225245,
+      "oe_ci": [
+        0.624532,
+        6.221555
+      ],
+      "err_style": 1.186687,
+      "excess": 1.101223,
+      "adjusted_rate": 0.180425,
+      "signal": "no clear difference"
+    },
+    {
+      "facility": "Eastgate Heart Institute",
+      "group": "CABG",
+      "suppressed": false,
+      "n_index": 24,
+      "n_index_display": "24",
+      "observed": 3,
+      "expected": 1.864942,
+      "rate": 0.125,
+      "rate_ci": [
+        0.043443,
+        0.310039
+      ],
+      "expected_rate": 0.077706,
+      "oe": 1.608629,
+      "oe_ci": [
+        0.559074,
+        3.989899
+      ],
+      "err_style": 1.165341,
+      "excess": 1.135058,
+      "adjusted_rate": 0.130429,
+      "signal": "no clear difference"
+    },
+    {
+      "facility": "Fernhill Memorial",
+      "group": "CABG",
+      "suppressed": true,
+      "n_index": null,
+      "n_index_display": "<11",
+      "observed": null,
+      "expected": null,
+      "rate": null,
+      "rate_ci": null,
+      "expected_rate": null,
+      "oe": null,
+      "oe_ci": null,
+      "err_style": null,
+      "excess": null,
+      "adjusted_rate": null,
+      "signal": "suppressed"
+    },
+    {
+      "facility": "Granite Ridge Clinic",
+      "group": "CABG",
+      "suppressed": true,
+      "n_index": null,
+      "n_index_display": "<11",
+      "observed": null,
+      "expected": null,
+      "rate": null,
+      "rate_ci": null,
+      "expected_rate": null,
+      "oe": null,
+      "oe_ci": null,
+      "err_style": null,
+      "excess": null,
+      "adjusted_rate": null,
+      "signal": "suppressed"
+    },
+    {
+      "facility": "Alder Valley Regional",
+      "group": "THA_TKA",
+      "suppressed": false,
+      "n_index": 43,
+      "n_index_display": "43",
+      "observed": 1,
+      "expected": 1.887012,
+      "rate": 0.023256,
+      "rate_ci": [
+        0.004117,
+        0.12059
+      ],
+      "expected_rate": 0.043884,
+      "oe": 0.529938,
+      "oe_ci": [
+        0.093818,
+        2.747925
+      ],
+      "err_style": 0.871205,
+      "excess": -0.887012,
+      "adjusted_rate": 0.027891,
+      "signal": "no clear difference"
+    },
+    {
+      "facility": "Birchwood General",
+      "group": "THA_TKA",
+      "suppressed": false,
+      "n_index": 38,
+      "n_index_display": "38",
+      "observed": 3,
+      "expected": 1.639626,
+      "rate": 0.078947,
+      "rate_ci": [
+        0.027215,
+        0.207994
+      ],
+      "expected_rate": 0.043148,
+      "oe": 1.829686,
+      "oe_ci": [
+        0.630726,
+        4.820466
+      ],
+      "err_style": 1.204887,
+      "excess": 1.360374,
+      "adjusted_rate": 0.096299,
+      "signal": "no clear difference"
+    },
+    {
+      "facility": "Cedar Point Medical",
+      "group": "THA_TKA",
+      "suppressed": false,
+      "n_index": 28,
+      "n_index_display": "28",
+      "observed": 1,
+      "expected": 1.806554,
+      "rate": 0.035714,
+      "rate_ci": [
+        0.006333,
+        0.177122
+      ],
+      "expected_rate": 0.06452,
+      "oe": 0.55354,
+      "oe_ci": [
+        0.098149,
+        2.745236
+      ],
+      "err_style": 0.881503,
+      "excess": -0.806554,
+      "adjusted_rate": 0.029134,
+      "signal": "no clear difference"
+    },
+    {
+      "facility": "Dunmore Community",
+      "group": "THA_TKA",
+      "suppressed": false,
+      "n_index": 21,
+      "n_index_display": "21",
+      "observed": 2,
+      "expected": 1.331401,
+      "rate": 0.095238,
+      "rate_ci": [
+        0.026519,
+        0.289141
+      ],
+      "expected_rate": 0.0634,
+      "oe": 1.502177,
+      "oe_ci": [
+        0.418277,
+        4.560585
+      ],
+      "err_style": 1.1056,
+      "excess": 0.668599,
+      "adjusted_rate": 0.079062,
+      "signal": "no clear difference"
+    },
+    {
+      "facility": "Eastgate Heart Institute",
+      "group": "THA_TKA",
+      "suppressed": true,
+      "n_index": null,
+      "n_index_display": "<11",
+      "observed": null,
+      "expected": null,
+      "rate": null,
+      "rate_ci": null,
+      "expected_rate": null,
+      "oe": null,
+      "oe_ci": null,
+      "err_style": null,
+      "excess": null,
+      "adjusted_rate": null,
+      "signal": "suppressed"
+    },
+    {
+      "facility": "Fernhill Memorial",
+      "group": "THA_TKA",
+      "suppressed": true,
+      "n_index": null,
+      "n_index_display": "<11",
+      "observed": null,
+      "expected": null,
+      "rate": null,
+      "rate_ci": null,
+      "expected_rate": null,
+      "oe": null,
+      "oe_ci": null,
+      "err_style": null,
+      "excess": null,
+      "adjusted_rate": null,
+      "signal": "suppressed"
+    },
+    {
+      "facility": "Granite Ridge Clinic",
+      "group": "THA_TKA",
+      "suppressed": true,
+      "n_index": null,
+      "n_index_display": "<11",
+      "observed": null,
+      "expected": null,
+      "rate": null,
+      "rate_ci": null,
+      "expected_rate": null,
+      "oe": null,
+      "oe_ci": null,
+      "err_style": null,
+      "excess": null,
+      "adjusted_rate": null,
+      "signal": "suppressed"
+    }
+  ],
+  "flags": [
+    {
+      "id": "RL001-001",
+      "rule": "RL001",
+      "severity": "error",
+      "title": "Discharge date before admit date",
+      "line": 73,
+      "encounter_id": "E000072",
+      "patient_id": "P00675",
+      "facility": "Dunmore Community",
+      "message": "discharge 2025-01-17 is before admit 2025-01-23"
+    },
+    {
+      "id": "RL001-002",
+      "rule": "RL001",
+      "severity": "error",
+      "title": "Discharge date before admit date",
+      "line": 246,
+      "encounter_id": "E000245",
+      "patient_id": "P00814",
+      "facility": "Cedar Point Medical",
+      "message": "discharge 2025-02-21 is before admit 2025-02-24"
+    },
+    {
+      "id": "RL001-003",
+      "rule": "RL001",
+      "severity": "error",
+      "title": "Discharge date before admit date",
+      "line": 262,
+      "encounter_id": "E000261",
+      "patient_id": "P02165",
+      "facility": "Cedar Point Medical",
+      "message": "discharge 2025-02-24 is before admit 2025-03-02"
+    },
+    {
+      "id": "RL001-004",
+      "rule": "RL001",
+      "severity": "error",
+      "title": "Discharge date before admit date",
+      "line": 1014,
+      "encounter_id": "E001011",
+      "patient_id": "P02395",
+      "facility": "Alder Valley Regional",
+      "message": "discharge 2025-06-28 is before admit 2025-07-03"
+    },
+    {
+      "id": "RL001-005",
+      "rule": "RL001",
+      "severity": "error",
+      "title": "Discharge date before admit date",
+      "line": 1084,
+      "encounter_id": "E001081",
+      "patient_id": "P01434",
+      "facility": "Dunmore Community",
+      "message": "discharge 2025-07-08 is before admit 2025-07-20"
+    },
+    {
+      "id": "RL001-006",
+      "rule": "RL001",
+      "severity": "error",
+      "title": "Discharge date before admit date",
+      "line": 2074,
+      "encounter_id": "E002071",
+      "patient_id": "P01381",
+      "facility": "Cedar Point Medical",
+      "message": "discharge 2025-12-30 is before admit 2026-01-17"
+    },
+    {
+      "id": "RL002-001",
+      "rule": "RL002",
+      "severity": "error",
+      "title": "Stay overlaps an earlier stay for the same patient",
+      "line": 2410,
+      "encounter_id": "E002407",
+      "patient_id": "P02105",
+      "facility": "Birchwood General",
+      "message": "admit 2026-02-27 is before discharge 2026-03-08 of encounter E002395"
+    },
+    {
+      "id": "RL002-002",
+      "rule": "RL002",
+      "severity": "error",
+      "title": "Stay overlaps an earlier stay for the same patient",
+      "line": 3396,
+      "encounter_id": "E003392",
+      "patient_id": "P00747",
+      "facility": "Birchwood General",
+      "message": "admit 2026-08-10 is before discharge 2026-08-11 of encounter E003385"
+    },
+    {
+      "id": "RL002-003",
+      "rule": "RL002",
+      "severity": "error",
+      "title": "Stay overlaps an earlier stay for the same patient",
+      "line": 3797,
+      "encounter_id": "E004799",
+      "patient_id": "P01397",
+      "facility": "Granite Ridge Clinic",
+      "message": "admit 2026-05-30 is before discharge 2026-06-02 of encounter E002964"
+    },
+    {
+      "id": "RL002-004",
+      "rule": "RL002",
+      "severity": "error",
+      "title": "Stay overlaps an earlier stay for the same patient",
+      "line": 3798,
+      "encounter_id": "E004800",
+      "patient_id": "P02421",
+      "facility": "Eastgate Heart Institute",
+      "message": "admit 2026-06-03 is before discharge 2026-06-05 of encounter E002987"
+    },
+    {
+      "id": "RL002-005",
+      "rule": "RL002",
+      "severity": "error",
+      "title": "Stay overlaps an earlier stay for the same patient",
+      "line": 3799,
+      "encounter_id": "E004801",
+      "patient_id": "P01746",
+      "facility": "Birchwood General",
+      "message": "admit 2025-07-01 is before discharge 2025-07-06 of encounter E001023"
+    },
+    {
+      "id": "RL003-001",
+      "rule": "RL003",
+      "severity": "error",
+      "title": "Duplicate encounter id",
+      "line": 511,
+      "encounter_id": "E000509",
+      "patient_id": "P01426",
+      "facility": "Cedar Point Medical",
+      "message": "encounter id E000509 already used on line 510"
+    },
+    {
+      "id": "RL003-002",
+      "rule": "RL003",
+      "severity": "error",
+      "title": "Duplicate encounter id",
+      "line": 694,
+      "encounter_id": "E000691",
+      "patient_id": "P00910",
+      "facility": "Cedar Point Medical",
+      "message": "encounter id E000691 already used on line 693"
+    },
+    {
+      "id": "RL003-003",
+      "rule": "RL003",
+      "severity": "error",
+      "title": "Duplicate encounter id",
+      "line": 2906,
+      "encounter_id": "E002902",
+      "patient_id": "P02281",
+      "facility": "Alder Valley Regional",
+      "message": "encounter id E002902 already used on line 2905"
+    },
+    {
+      "id": "RL003-004",
+      "rule": "RL003",
+      "severity": "error",
+      "title": "Duplicate encounter id",
+      "line": 3445,
+      "encounter_id": "E003440",
+      "patient_id": "P02171",
+      "facility": "Cedar Point Medical",
+      "message": "encounter id E003440 already used on line 3444"
+    },
+    {
+      "id": "RL004-001",
+      "rule": "RL004",
+      "severity": "warning",
+      "title": "Principal diagnosis missing",
+      "line": 1477,
+      "encounter_id": "E001474",
+      "patient_id": "P00025",
+      "facility": "Dunmore Community",
+      "message": "principal_dx is blank"
+    },
+    {
+      "id": "RL004-002",
+      "rule": "RL004",
+      "severity": "warning",
+      "title": "Principal diagnosis missing",
+      "line": 1748,
+      "encounter_id": "E001745",
+      "patient_id": "P01397",
+      "facility": "Birchwood General",
+      "message": "principal_dx is blank"
+    },
+    {
+      "id": "RL004-003",
+      "rule": "RL004",
+      "severity": "warning",
+      "title": "Principal diagnosis missing",
+      "line": 2134,
+      "encounter_id": "E002131",
+      "patient_id": "P00816",
+      "facility": "Dunmore Community",
+      "message": "principal_dx is blank"
+    },
+    {
+      "id": "RL004-004",
+      "rule": "RL004",
+      "severity": "warning",
+      "title": "Principal diagnosis missing",
+      "line": 2877,
+      "encounter_id": "E002874",
+      "patient_id": "P00336",
+      "facility": "Eastgate Heart Institute",
+      "message": "principal_dx is blank"
+    },
+    {
+      "id": "RL004-005",
+      "rule": "RL004",
+      "severity": "warning",
+      "title": "Principal diagnosis missing",
+      "line": 3019,
+      "encounter_id": "E003015",
+      "patient_id": "P01861",
+      "facility": "Birchwood General",
+      "message": "principal_dx is blank"
+    },
+    {
+      "id": "RL004-006",
+      "rule": "RL004",
+      "severity": "warning",
+      "title": "Principal diagnosis missing",
+      "line": 3416,
+      "encounter_id": "E003412",
+      "patient_id": "P00347",
+      "facility": "Alder Valley Regional",
+      "message": "principal_dx is blank"
+    },
+    {
+      "id": "RL004-007",
+      "rule": "RL004",
+      "severity": "warning",
+      "title": "Principal diagnosis missing",
+      "line": 3554,
+      "encounter_id": "E003549",
+      "patient_id": "P01227",
+      "facility": "Alder Valley Regional",
+      "message": "principal_dx is blank"
+    },
+    {
+      "id": "RL004-008",
+      "rule": "RL004",
+      "severity": "warning",
+      "title": "Principal diagnosis missing",
+      "line": 3650,
+      "encounter_id": "E003645",
+      "patient_id": "P00830",
+      "facility": "Birchwood General",
+      "message": "principal_dx is blank"
+    },
+    {
+      "id": "RL005-001",
+      "rule": "RL005",
+      "severity": "error",
+      "title": "Age missing or out of range",
+      "line": 105,
+      "encounter_id": "E000104",
+      "patient_id": "P00936",
+      "facility": "Alder Valley Regional",
+      "message": "age -3 is outside 0 to 120"
+    },
+    {
+      "id": "RL005-002",
+      "rule": "RL005",
+      "severity": "error",
+      "title": "Age missing or out of range",
+      "line": 1028,
+      "encounter_id": "E001025",
+      "patient_id": "P02499",
+      "facility": "Alder Valley Regional",
+      "message": "age 150 is outside 0 to 120"
+    },
+    {
+      "id": "RL005-003",
+      "rule": "RL005",
+      "severity": "error",
+      "title": "Age missing or out of range",
+      "line": 1124,
+      "encounter_id": "E001121",
+      "patient_id": "P00896",
+      "facility": "Alder Valley Regional",
+      "message": "age '' is missing or not a whole number"
+    },
+    {
+      "id": "RL005-004",
+      "rule": "RL005",
+      "severity": "error",
+      "title": "Age missing or out of range",
+      "line": 1704,
+      "encounter_id": "E001701",
+      "patient_id": "P00175",
+      "facility": "Alder Valley Regional",
+      "message": "age 141 is outside 0 to 120"
+    },
+    {
+      "id": "RL005-005",
+      "rule": "RL005",
+      "severity": "error",
+      "title": "Age missing or out of range",
+      "line": 3021,
+      "encounter_id": "E003017",
+      "patient_id": "P02494",
+      "facility": "Alder Valley Regional",
+      "message": "age 'unknown' is missing or not a whole number"
+    },
+    {
+      "id": "RL006-001",
+      "rule": "RL006",
+      "severity": "error",
+      "title": "Admit or discharge date after the as-of date",
+      "line": 447,
+      "encounter_id": "E000446",
+      "patient_id": "P01808",
+      "facility": "Granite Ridge Clinic",
+      "message": "admit 2027-01-05 and discharge 2027-01-09 after as-of 2026-11-30"
+    },
+    {
+      "id": "RL006-002",
+      "rule": "RL006",
+      "severity": "error",
+      "title": "Admit or discharge date after the as-of date",
+      "line": 777,
+      "encounter_id": "E000774",
+      "patient_id": "P02580",
+      "facility": "Alder Valley Regional",
+      "message": "admit 2027-01-05 and discharge 2027-01-09 after as-of 2026-11-30"
+    },
+    {
+      "id": "RL006-003",
+      "rule": "RL006",
+      "severity": "error",
+      "title": "Admit or discharge date after the as-of date",
+      "line": 1365,
+      "encounter_id": "E001362",
+      "patient_id": "P01867",
+      "facility": "Eastgate Heart Institute",
+      "message": "admit 2027-01-05 and discharge 2027-01-09 after as-of 2026-11-30"
+    },
+    {
+      "id": "RL007-001",
+      "rule": "RL007",
+      "severity": "warning",
+      "title": "Principal diagnosis is not shaped like an ICD-10-CM code",
+      "line": 1280,
+      "encounter_id": "E001277",
+      "patient_id": "P01603",
+      "facility": "Alder Valley Regional",
+      "message": "principal_dx 'I2' is not ICD-10-CM shaped"
+    },
+    {
+      "id": "RL007-002",
+      "rule": "RL007",
+      "severity": "warning",
+      "title": "Principal diagnosis is not shaped like an ICD-10-CM code",
+      "line": 1602,
+      "encounter_id": "E001599",
+      "patient_id": "P00292",
+      "facility": "Eastgate Heart Institute",
+      "message": "principal_dx 'U07.1' is not ICD-10-CM shaped"
+    },
+    {
+      "id": "RL007-003",
+      "rule": "RL007",
+      "severity": "warning",
+      "title": "Principal diagnosis is not shaped like an ICD-10-CM code",
+      "line": 1974,
+      "encounter_id": "E001971",
+      "patient_id": "P00043",
+      "facility": "Cedar Point Medical",
+      "message": "principal_dx 'ZZZ' is not ICD-10-CM shaped"
+    },
+    {
+      "id": "RL007-004",
+      "rule": "RL007",
+      "severity": "warning",
+      "title": "Principal diagnosis is not shaped like an ICD-10-CM code",
+      "line": 3424,
+      "encounter_id": "E003420",
+      "patient_id": "P00436",
+      "facility": "Birchwood General",
+      "message": "principal_dx 'I21.0912345' is not ICD-10-CM shaped"
+    },
+    {
+      "id": "RL007-005",
+      "rule": "RL007",
+      "severity": "warning",
+      "title": "Principal diagnosis is not shaped like an ICD-10-CM code",
+      "line": 3428,
+      "encounter_id": "E003424",
+      "patient_id": "P01458",
+      "facility": "Fernhill Memorial",
+      "message": "principal_dx '12345' is not ICD-10-CM shaped"
+    },
+    {
+      "id": "RL008-001",
+      "rule": "RL008",
+      "severity": "warning",
+      "title": "Unknown or missing discharge disposition",
+      "line": 219,
+      "encounter_id": "E000218",
+      "patient_id": "P01053",
+      "facility": "Alder Valley Regional",
+      "message": "discharge_disposition 'unknown' is not recognized"
+    },
+    {
+      "id": "RL008-002",
+      "rule": "RL008",
+      "severity": "warning",
+      "title": "Unknown or missing discharge disposition",
+      "line": 1340,
+      "encounter_id": "E001337",
+      "patient_id": "P01616",
+      "facility": "Fernhill Memorial",
+      "message": "discharge_disposition is blank"
+    },
+    {
+      "id": "RL008-003",
+      "rule": "RL008",
+      "severity": "warning",
+      "title": "Unknown or missing discharge disposition",
+      "line": 1846,
+      "encounter_id": "E001843",
+      "patient_id": "P00955",
+      "facility": "Alder Valley Regional",
+      "message": "discharge_disposition is blank"
+    },
+    {
+      "id": "RL008-004",
+      "rule": "RL008",
+      "severity": "warning",
+      "title": "Unknown or missing discharge disposition",
+      "line": 2951,
+      "encounter_id": "E002947",
+      "patient_id": "P00626",
+      "facility": "Eastgate Heart Institute",
+      "message": "discharge_disposition 'discharged' is not recognized"
+    },
+    {
+      "id": "RL009-001",
+      "rule": "RL009",
+      "severity": "error",
+      "title": "Admit or discharge date missing or unparseable",
+      "line": 692,
+      "encounter_id": "E000690",
+      "patient_id": "P00075",
+      "facility": "Dunmore Community",
+      "message": "discharge_date is blank or not YYYY-MM-DD"
+    },
+    {
+      "id": "RL009-002",
+      "rule": "RL009",
+      "severity": "error",
+      "title": "Admit or discharge date missing or unparseable",
+      "line": 2512,
+      "encounter_id": "E002509",
+      "patient_id": "P01239",
+      "facility": "Birchwood General",
+      "message": "discharge_date is blank or not YYYY-MM-DD"
+    },
+    {
+      "id": "RL009-003",
+      "rule": "RL009",
+      "severity": "error",
+      "title": "Admit or discharge date missing or unparseable",
+      "line": 3212,
+      "encounter_id": "E003208",
+      "patient_id": "P01415",
+      "facility": "Fernhill Memorial",
+      "message": "discharge_date is blank or not YYYY-MM-DD"
+    },
+    {
+      "id": "RL010-001",
+      "rule": "RL010",
+      "severity": "warning",
+      "title": "Sex differs from the patient's earlier rows",
+      "line": 1480,
+      "encounter_id": "E001477",
+      "patient_id": "P02088",
+      "facility": "Eastgate Heart Institute",
+      "message": "sex M but F on this patient's first row with a sex"
+    },
+    {
+      "id": "RL010-002",
+      "rule": "RL010",
+      "severity": "warning",
+      "title": "Sex differs from the patient's earlier rows",
+      "line": 1554,
+      "encounter_id": "E001551",
+      "patient_id": "P01408",
+      "facility": "Eastgate Heart Institute",
+      "message": "sex M but F on this patient's first row with a sex"
+    },
+    {
+      "id": "RL010-003",
+      "rule": "RL010",
+      "severity": "warning",
+      "title": "Sex differs from the patient's earlier rows",
+      "line": 2848,
+      "encounter_id": "E002845",
+      "patient_id": "P02208",
+      "facility": "Birchwood General",
+      "message": "sex M but F on this patient's first row with a sex"
+    }
+  ],
+  "models": {
+    "ALL": {
+      "n": 3418,
+      "events": 644,
+      "fitted": true,
+      "converged": true,
+      "iterations": 6,
+      "coefficients": {
+        "intercept": -2.221137,
+        "age_per_10y_from_65": 0.291972,
+        "sex_male": 0.2575,
+        "cm_cancer": 0.108139,
+        "cm_ckd": 0.601342,
+        "cm_copd": 0.315451,
+        "cm_dementia": 0.244845,
+        "cm_diabetes": 0.308552,
+        "cm_hf": 0.394751,
+        "cm_htn": 0.140635
+      },
+      "odds_ratios": {
+        "age_per_10y_from_65": 1.339065,
+        "sex_male": 1.293691,
+        "cm_cancer": 1.114203,
+        "cm_ckd": 1.824566,
+        "cm_copd": 1.370877,
+        "cm_dementia": 1.277423,
+        "cm_diabetes": 1.361453,
+        "cm_hf": 1.484015,
+        "cm_htn": 1.151005
+      }
+    },
+    "AMI": {
+      "n": 244,
+      "events": 42,
+      "fitted": true,
+      "converged": true,
+      "iterations": 6,
+      "coefficients": {
+        "intercept": -2.673369,
+        "age_per_10y_from_65": 0.373322,
+        "sex_male": 0.082922,
+        "cm_cancer": -0.64056,
+        "cm_ckd": 0.462089,
+        "cm_copd": 0.759267,
+        "cm_dementia": 0.14196,
+        "cm_diabetes": 0.146245,
+        "cm_hf": 1.025974,
+        "cm_htn": 0.350755
+      },
+      "odds_ratios": {
+        "age_per_10y_from_65": 1.452552,
+        "sex_male": 1.086457,
+        "cm_cancer": 0.526997,
+        "cm_ckd": 1.587386,
+        "cm_copd": 2.13671,
+        "cm_dementia": 1.15253,
+        "cm_diabetes": 1.15748,
+        "cm_hf": 2.78981,
+        "cm_htn": 1.42014
+      }
+    },
+    "HF": {
+      "n": 496,
+      "events": 145,
+      "fitted": true,
+      "converged": true,
+      "iterations": 5,
+      "coefficients": {
+        "intercept": -1.908073,
+        "age_per_10y_from_65": 0.168348,
+        "sex_male": 0.370051,
+        "cm_cancer": 0.056449,
+        "cm_ckd": 0.511795,
+        "cm_copd": 0.767666,
+        "cm_dementia": 0.110054,
+        "cm_diabetes": 0.316253,
+        "cm_hf": 0.518236,
+        "cm_htn": 0.195044
+      },
+      "odds_ratios": {
+        "age_per_10y_from_65": 1.183349,
+        "sex_male": 1.447809,
+        "cm_cancer": 1.058073,
+        "cm_ckd": 1.668283,
+        "cm_copd": 2.15473,
+        "cm_dementia": 1.116338,
+        "cm_diabetes": 1.371977,
+        "cm_hf": 1.679064,
+        "cm_htn": 1.215364
+      }
+    },
+    "PNEUMONIA": {
+      "n": 398,
+      "events": 112,
+      "fitted": true,
+      "converged": true,
+      "iterations": 5,
+      "coefficients": {
+        "intercept": -1.518818,
+        "age_per_10y_from_65": 0.185183,
+        "sex_male": -0.090304,
+        "cm_cancer": 0.426765,
+        "cm_ckd": 0.849503,
+        "cm_copd": -0.111961,
+        "cm_dementia": -0.419487,
+        "cm_diabetes": 0.090395,
+        "cm_hf": 0.198478,
+        "cm_htn": 0.195678
+      },
+      "odds_ratios": {
+        "age_per_10y_from_65": 1.203439,
+        "sex_male": 0.913653,
+        "cm_cancer": 1.532292,
+        "cm_ckd": 2.338485,
+        "cm_copd": 0.894079,
+        "cm_dementia": 0.657384,
+        "cm_diabetes": 1.094606,
+        "cm_hf": 1.219545,
+        "cm_htn": 1.216136
+      }
+    },
+    "COPD": {
+      "n": 349,
+      "events": 91,
+      "fitted": true,
+      "converged": true,
+      "iterations": 6,
+      "coefficients": {
+        "intercept": -2.835039,
+        "age_per_10y_from_65": 0.183635,
+        "sex_male": 0.854168,
+        "cm_cancer": 0.617952,
+        "cm_ckd": 0.129177,
+        "cm_copd": 0.224082,
+        "cm_dementia": -0.158172,
+        "cm_diabetes": 0.68266,
+        "cm_hf": 0.516459,
+        "cm_htn": 0.764485
+      },
+      "odds_ratios": {
+        "age_per_10y_from_65": 1.201577,
+        "sex_male": 2.349418,
+        "cm_cancer": 1.855125,
+        "cm_ckd": 1.137892,
+        "cm_copd": 1.251174,
+        "cm_dementia": 0.853703,
+        "cm_diabetes": 1.979135,
+        "cm_hf": 1.676083,
+        "cm_htn": 2.147889
+      }
+    },
+    "CABG": {
+      "n": 111,
+      "events": 9,
+      "fitted": true,
+      "converged": true,
+      "iterations": 7,
+      "coefficients": {
+        "intercept": -3.087685,
+        "age_per_10y_from_65": 1.116422,
+        "sex_male": 0.211728,
+        "cm_cancer": -0.01703,
+        "cm_ckd": -0.353392,
+        "cm_copd": 0.169931,
+        "cm_dementia": 0.240804,
+        "cm_diabetes": 0.402086,
+        "cm_hf": 0.473243,
+        "cm_htn": -0.423324
+      },
+      "odds_ratios": {
+        "age_per_10y_from_65": 3.053906,
+        "sex_male": 1.235812,
+        "cm_cancer": 0.983114,
+        "cm_ckd": 0.702302,
+        "cm_copd": 1.185223,
+        "cm_dementia": 1.272272,
+        "cm_diabetes": 1.49494,
+        "cm_hf": 1.605191,
+        "cm_htn": 0.654866
+      }
+    },
+    "THA_TKA": {
+      "n": 152,
+      "events": 8,
+      "fitted": true,
+      "converged": true,
+      "iterations": 7,
+      "coefficients": {
+        "intercept": -3.069614,
+        "age_per_10y_from_65": 0.261654,
+        "sex_male": 0.425839,
+        "cm_cancer": -0.046785,
+        "cm_ckd": 1.244043,
+        "cm_copd": -0.358279,
+        "cm_dementia": -0.466584,
+        "cm_diabetes": -0.66092,
+        "cm_hf": 0.528747,
+        "cm_htn": -0.421214
+      },
+      "odds_ratios": {
+        "age_per_10y_from_65": 1.299077,
+        "sex_male": 1.530875,
+        "cm_cancer": 0.954293,
+        "cm_ckd": 3.469612,
+        "cm_copd": 0.698878,
+        "cm_dementia": 0.627141,
+        "cm_diabetes": 0.516376,
+        "cm_hf": 1.696804,
+        "cm_htn": 0.656249
+      }
+    }
+  }
+}

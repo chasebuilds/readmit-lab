@@ -1,0 +1,27 @@
+org_name = "Synthetic Health Network (fictional)"
+as_of = 2026-11-30             # future-date check (RL006) uses this; omit to use today
+
+[index]
+window_days = 30               # readmission window after the index discharge date
+transfer_gap_days = 0          # chain a transfer_out stay to a stay admitted this many days later
+min_age = 18                   # a real HRRP-style cohort would use 65
+max_age = 120                  # RL005 above this
+exclude_dispositions = ["expired", "ama", "transfer_out"]
+
+[model]
+ridge = 1.0                    # L2 penalty on every coefficient except the intercept
+min_n = 50                     # fewer index stays than this: pooled-rate model only
+
+[reporting]
+min_cell = 11                  # suppress any facility row with fewer index stays (0 = never)
+ci_level = 0.95
+shrinkage = 5                  # pseudo-count for the ERR-style ratio: (O + k) / (E + k)
+
+[cohorts]
+# Illustrative ICD-10 prefix lists, modeled on HRRP condition groups. Not the CMS specs.
+AMI = ["I21", "I22"]
+HF = ["I50", "I110", "I130", "I132"]
+PNEUMONIA = ["J12", "J13", "J14", "J15", "J16", "J17", "J18"]
+COPD = ["J41", "J42", "J43", "J44"]
+CABG = ["I25"]
+THA_TKA = ["M16", "M17", "Z966"]

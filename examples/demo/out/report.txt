@@ -1,0 +1,125 @@
+readmit-lab report: Synthetic Health Network (fictional)
+As of 2026-11-30. 30-day window, min age 18, small-cell suppression n<11 (configurable), 95% Wilson intervals.
+Synthetic data only. Flags are for review; this is not a CMS-compliant or clinically validated measure.
+
+Summary
+  Encounters read / used               3,798 / 3,772
+  Stays (transfer chains merged)       3,655 (117 chained)
+  Index stays                          3,418
+  Unplanned readmissions                 644 (18.8%)
+  Planned stays skipped                  181
+  Data-quality flags                      46
+
+Not an index stay
+  Died in hospital                                       110
+  Left against medical advice                             69
+  Transferred out (to a facility outside the data)        30
+  Discharged too late for a full follow-up window         28
+
+All-cause, by facility
+  Facility                  Index  Readm  Expected            Rate (CI)          O/E (CI)  ERR-style  Signal
+  Alder Valley Regional       925    163     177.3  17.6% (15.3%-20.2%)  0.92 (0.80-1.05)       0.92  no clear difference
+  Birchwood General           764    178     137.1  23.3% (20.4%-26.4%)  1.30 (1.14-1.47)       1.29  above expected
+  Cedar Point Medical         539     65      96.7   12.1% (9.6%-15.1%)  0.67 (0.53-0.84)       0.69  below expected
+  Dunmore Community           486     86      93.1  17.7% (14.6%-21.3%)  0.92 (0.76-1.11)       0.93  no clear difference
+  Eastgate Heart Institute    406     95      82.3  23.4% (19.5%-27.8%)  1.15 (0.96-1.37)       1.15  no clear difference
+  Fernhill Memorial           180     31      33.6  17.2% (12.4%-23.4%)  0.92 (0.66-1.25)       0.93  no clear difference
+  Granite Ridge Clinic        118     26      23.8  22.0% (15.5%-30.3%)  1.09 (0.77-1.50)       1.07  no clear difference
+
+AMI (modeled on HRRP; illustrative code list)
+  Facility                  Index  Readm  Expected            Rate (CI)          O/E (CI)  ERR-style  Signal
+  Alder Valley Regional        51     11       9.2  21.6% (12.5%-34.6%)  1.20 (0.69-1.92)       1.13  no clear difference
+  Birchwood General            51     12       9.1  23.5% (14.0%-36.8%)  1.32 (0.78-2.06)       1.21  no clear difference
+  Cedar Point Medical          30      1       4.8    3.3% (0.6%-16.7%)  0.21 (0.04-1.04)       0.61  no clear difference
+  Dunmore Community            40      6       6.9   15.0% (7.1%-29.1%)  0.87 (0.41-1.69)       0.93  no clear difference
+  Eastgate Heart Institute     53      9       8.1   17.0% (9.2%-29.2%)  1.11 (0.60-1.91)       1.07  no clear difference
+  Fernhill Memorial           <11                                                                     suppressed
+  Granite Ridge Clinic         11      2       2.7   18.2% (5.1%-47.7%)  0.75 (0.21-1.96)       0.91  no clear difference
+
+HF (modeled on HRRP; illustrative code list)
+  Facility                  Index  Readm  Expected            Rate (CI)          O/E (CI)  ERR-style  Signal
+  Alder Valley Regional       154     51      45.3  33.1% (26.2%-40.9%)  1.13 (0.89-1.39)       1.11  no clear difference
+  Birchwood General            90     26      25.1  28.9% (20.5%-39.0%)  1.03 (0.74-1.39)       1.03  no clear difference
+  Cedar Point Medical          69     11      20.8   15.9% (9.1%-26.3%)  0.53 (0.30-0.87)       0.62  below expected
+  Dunmore Community            69     16      19.0  23.2% (14.8%-34.4%)  0.84 (0.54-1.25)       0.87  no clear difference
+  Eastgate Heart Institute     73     30      23.9  41.1% (30.5%-52.6%)  1.25 (0.93-1.60)       1.21  no clear difference
+  Fernhill Memorial            27      6       7.5  22.2% (10.6%-40.8%)  0.80 (0.38-1.47)       0.88  no clear difference
+  Granite Ridge Clinic         14      5       3.3  35.7% (16.3%-61.2%)  1.51 (0.69-2.58)       1.20  no clear difference
+
+PNEUMONIA (modeled on HRRP; illustrative code list)
+  Facility                  Index  Readm  Expected            Rate (CI)          O/E (CI)  ERR-style  Signal
+  Alder Valley Regional       100     27      29.2  27.0% (19.3%-36.4%)  0.93 (0.66-1.25)       0.94  no clear difference
+  Birchwood General            98     29      26.4  29.6% (21.5%-39.3%)  1.10 (0.80-1.46)       1.08  no clear difference
+  Cedar Point Medical          71     16      19.6  22.5% (14.4%-33.5%)  0.82 (0.52-1.21)       0.85  no clear difference
+  Dunmore Community            55     15      15.2  27.3% (17.3%-40.2%)  0.99 (0.62-1.45)       0.99  no clear difference
+  Eastgate Heart Institute     44     15      13.0  34.1% (21.9%-48.9%)  1.15 (0.74-1.65)       1.11  no clear difference
+  Fernhill Memorial            15      5       4.4  33.3% (15.2%-58.3%)  1.15 (0.52-2.01)       1.07  no clear difference
+  Granite Ridge Clinic         15      5       4.3  33.3% (15.2%-58.3%)  1.16 (0.53-2.03)       1.07  no clear difference
+
+COPD (modeled on HRRP; illustrative code list)
+  Facility                  Index  Readm  Expected            Rate (CI)          O/E (CI)  ERR-style  Signal
+  Alder Valley Regional       103     23      26.5  22.3% (15.4%-31.3%)  0.87 (0.60-1.21)       0.89  no clear difference
+  Birchwood General            87     36      23.8  41.4% (31.6%-51.9%)  1.51 (1.15-1.90)       1.42  above expected
+  Cedar Point Medical          43      3       9.7    7.0% (2.4%-18.6%)  0.31 (0.11-0.82)       0.54  below expected
+  Dunmore Community            45      7      11.2   15.6% (7.7%-28.8%)  0.63 (0.31-1.16)       0.74  no clear difference
+  Eastgate Heart Institute     29      9       7.5  31.0% (17.3%-49.2%)  1.19 (0.66-1.89)       1.12  no clear difference
+  Fernhill Memorial            23      7       6.0  30.4% (15.6%-50.9%)  1.16 (0.60-1.94)       1.09  no clear difference
+  Granite Ridge Clinic         19      6       6.1  31.6% (15.4%-54.0%)  0.98 (0.48-1.67)       0.99  no clear difference
+
+CABG (modeled on HRRP; illustrative code list)
+  Facility                  Index  Readm  Expected           Rate (CI)          O/E (CI)  ERR-style  Signal
+  Alder Valley Regional        24      1       1.9   4.2% (0.7%-20.2%)  0.54 (0.10-2.62)       0.88  no clear difference
+  Birchwood General            20      1       1.9   5.0% (0.9%-23.6%)  0.52 (0.09-2.44)       0.87  no clear difference
+  Cedar Point Medical          17      1       1.1   5.9% (1.0%-27.0%)  0.92 (0.16-4.23)       0.99  no clear difference
+  Dunmore Community            14      2       0.9  14.3% (4.0%-39.9%)  2.23 (0.62-6.22)       1.19  no clear difference
+  Eastgate Heart Institute     24      3       1.9  12.5% (4.3%-31.0%)  1.61 (0.56-3.99)       1.17  no clear difference
+  Fernhill Memorial           <11                                                                    suppressed
+  Granite Ridge Clinic        <11                                                                    suppressed
+
+THA_TKA (modeled on HRRP; illustrative code list)
+  Facility                  Index  Readm  Expected          Rate (CI)          O/E (CI)  ERR-style  Signal
+  Alder Valley Regional        43      1       1.9  2.3% (0.4%-12.1%)  0.53 (0.09-2.75)       0.87  no clear difference
+  Birchwood General            38      3       1.6  7.9% (2.7%-20.8%)  1.83 (0.63-4.82)       1.20  no clear difference
+  Cedar Point Medical          28      1       1.8  3.6% (0.6%-17.7%)  0.55 (0.10-2.75)       0.88  no clear difference
+  Dunmore Community            21      2       1.3  9.5% (2.7%-28.9%)  1.50 (0.42-4.56)       1.11  no clear difference
+  Eastgate Heart Institute    <11                                                                   suppressed
+  Fernhill Memorial           <11                                                                   suppressed
+  Granite Ridge Clinic        <11                                                                   suppressed
+
+Flags by rule
+  RL001  Discharge date before admit date                              6  error
+  RL002  Stay overlaps an earlier stay for the same patient            5  error
+  RL003  Duplicate encounter id                                        4  error
+  RL004  Principal diagnosis missing                                   8  warning
+  RL005  Age missing or out of range                                   5  error
+  RL006  Admit or discharge date after the as-of date                  3  error
+  RL007  Principal diagnosis is not shaped like an ICD-10-CM code      5  warning
+  RL008  Unknown or missing discharge disposition                      4  warning
+  RL009  Admit or discharge date missing or unparseable                3  error
+  RL010  Sex differs from the patient's earlier rows                   3  warning
+
+Flags (first rows)
+  RL001-001  line 73     E000072   discharge 2025-01-17 is before admit 2025-01-23
+  RL001-002  line 246    E000245   discharge 2025-02-21 is before admit 2025-02-24
+  RL001-003  line 262    E000261   discharge 2025-02-24 is before admit 2025-03-02
+  RL001-004  line 1014   E001011   discharge 2025-06-28 is before admit 2025-07-03
+  RL001-005  line 1084   E001081   discharge 2025-07-08 is before admit 2025-07-20
+  RL001-006  line 2074   E002071   discharge 2025-12-30 is before admit 2026-01-17
+  RL002-001  line 2410   E002407   admit 2026-02-27 is before discharge 2026-03-08 of encounter E002395
+  RL002-002  line 3396   E003392   admit 2026-08-10 is before discharge 2026-08-11 of encounter E003385
+  RL002-003  line 3797   E004799   admit 2026-05-30 is before discharge 2026-06-02 of encounter E002964
+  RL002-004  line 3798   E004800   admit 2026-06-03 is before discharge 2026-06-05 of encounter E002987
+  RL002-005  line 3799   E004801   admit 2025-07-01 is before discharge 2025-07-06 of encounter E001023
+  RL003-001  line 511    E000509   encounter id E000509 already used on line 510
+  ... 34 more (use `flags` or --format csv)
+
+All-cause risk model: 3,418 index stays, 644 events, ridge logistic, converged in 6 steps
+  age_per_10y_from_65        0.292   odds ratio   1.34
+  sex_male                   0.257   odds ratio   1.29
+  cm_cancer                  0.108   odds ratio   1.11
+  cm_ckd                     0.601   odds ratio   1.82
+  cm_copd                    0.315   odds ratio   1.37
+  cm_dementia                0.245   odds ratio   1.28
+  cm_diabetes                0.309   odds ratio   1.36
+  cm_hf                      0.395   odds ratio   1.48
+  cm_htn                     0.141   odds ratio   1.15

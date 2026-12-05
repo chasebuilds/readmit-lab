@@ -1,0 +1,47 @@
+id,rule,severity,title,line,encounter_id,patient_id,facility,message
+RL001-001,RL001,error,Discharge date before admit date,73,E000072,P00675,Dunmore Community,discharge 2025-01-17 is before admit 2025-01-23
+RL001-002,RL001,error,Discharge date before admit date,246,E000245,P00814,Cedar Point Medical,discharge 2025-02-21 is before admit 2025-02-24
+RL001-003,RL001,error,Discharge date before admit date,262,E000261,P02165,Cedar Point Medical,discharge 2025-02-24 is before admit 2025-03-02
+RL001-004,RL001,error,Discharge date before admit date,1014,E001011,P02395,Alder Valley Regional,discharge 2025-06-28 is before admit 2025-07-03
+RL001-005,RL001,error,Discharge date before admit date,1084,E001081,P01434,Dunmore Community,discharge 2025-07-08 is before admit 2025-07-20
+RL001-006,RL001,error,Discharge date before admit date,2074,E002071,P01381,Cedar Point Medical,discharge 2025-12-30 is before admit 2026-01-17
+RL002-001,RL002,error,Stay overlaps an earlier stay for the same patient,2410,E002407,P02105,Birchwood General,admit 2026-02-27 is before discharge 2026-03-08 of encounter E002395
+RL002-002,RL002,error,Stay overlaps an earlier stay for the same patient,3396,E003392,P00747,Birchwood General,admit 2026-08-10 is before discharge 2026-08-11 of encounter E003385
+RL002-003,RL002,error,Stay overlaps an earlier stay for the same patient,3797,E004799,P01397,Granite Ridge Clinic,admit 2026-05-30 is before discharge 2026-06-02 of encounter E002964
+RL002-004,RL002,error,Stay overlaps an earlier stay for the same patient,3798,E004800,P02421,Eastgate Heart Institute,admit 2026-06-03 is before discharge 2026-06-05 of encounter E002987
+RL002-005,RL002,error,Stay overlaps an earlier stay for the same patient,3799,E004801,P01746,Birchwood General,admit 2025-07-01 is before discharge 2025-07-06 of encounter E001023
+RL003-001,RL003,error,Duplicate encounter id,511,E000509,P01426,Cedar Point Medical,encounter id E000509 already used on line 510
+RL003-002,RL003,error,Duplicate encounter id,694,E000691,P00910,Cedar Point Medical,encounter id E000691 already used on line 693
+RL003-003,RL003,error,Duplicate encounter id,2906,E002902,P02281,Alder Valley Regional,encounter id E002902 already used on line 2905
+RL003-004,RL003,error,Duplicate encounter id,3445,E003440,P02171,Cedar Point Medical,encounter id E003440 already used on line 3444
+RL004-001,RL004,warning,Principal diagnosis missing,1477,E001474,P00025,Dunmore Community,principal_dx is blank
+RL004-002,RL004,warning,Principal diagnosis missing,1748,E001745,P01397,Birchwood General,principal_dx is blank
+RL004-003,RL004,warning,Principal diagnosis missing,2134,E002131,P00816,Dunmore Community,principal_dx is blank
+RL004-004,RL004,warning,Principal diagnosis missing,2877,E002874,P00336,Eastgate Heart Institute,principal_dx is blank
+RL004-005,RL004,warning,Principal diagnosis missing,3019,E003015,P01861,Birchwood General,principal_dx is blank
+RL004-006,RL004,warning,Principal diagnosis missing,3416,E003412,P00347,Alder Valley Regional,principal_dx is blank
+RL004-007,RL004,warning,Principal diagnosis missing,3554,E003549,P01227,Alder Valley Regional,principal_dx is blank
+RL004-008,RL004,warning,Principal diagnosis missing,3650,E003645,P00830,Birchwood General,principal_dx is blank
+RL005-001,RL005,error,Age missing or out of range,105,E000104,P00936,Alder Valley Regional,age -3 is outside 0 to 120
+RL005-002,RL005,error,Age missing or out of range,1028,E001025,P02499,Alder Valley Regional,age 150 is outside 0 to 120
+RL005-003,RL005,error,Age missing or out of range,1124,E001121,P00896,Alder Valley Regional,age '' is missing or not a whole number
+RL005-004,RL005,error,Age missing or out of range,1704,E001701,P00175,Alder Valley Regional,age 141 is outside 0 to 120
+RL005-005,RL005,error,Age missing or out of range,3021,E003017,P02494,Alder Valley Regional,age 'unknown' is missing or not a whole number
+RL006-001,RL006,error,Admit or discharge date after the as-of date,447,E000446,P01808,Granite Ridge Clinic,admit 2027-01-05 and discharge 2027-01-09 after as-of 2026-11-30
+RL006-002,RL006,error,Admit or discharge date after the as-of date,777,E000774,P02580,Alder Valley Regional,admit 2027-01-05 and discharge 2027-01-09 after as-of 2026-11-30
+RL006-003,RL006,error,Admit or discharge date after the as-of date,1365,E001362,P01867,Eastgate Heart Institute,admit 2027-01-05 and discharge 2027-01-09 after as-of 2026-11-30
+RL007-001,RL007,warning,Principal diagnosis is not shaped like an ICD-10-CM code,1280,E001277,P01603,Alder Valley Regional,principal_dx 'I2' is not ICD-10-CM shaped
+RL007-002,RL007,warning,Principal diagnosis is not shaped like an ICD-10-CM code,1602,E001599,P00292,Eastgate Heart Institute,principal_dx 'U07.1' is not ICD-10-CM shaped
+RL007-003,RL007,warning,Principal diagnosis is not shaped like an ICD-10-CM code,1974,E001971,P00043,Cedar Point Medical,principal_dx 'ZZZ' is not ICD-10-CM shaped
+RL007-004,RL007,warning,Principal diagnosis is not shaped like an ICD-10-CM code,3424,E003420,P00436,Birchwood General,principal_dx 'I21.0912345' is not ICD-10-CM shaped
+RL007-005,RL007,warning,Principal diagnosis is not shaped like an ICD-10-CM code,3428,E003424,P01458,Fernhill Memorial,principal_dx '12345' is not ICD-10-CM shaped
+RL008-001,RL008,warning,Unknown or missing discharge disposition,219,E000218,P01053,Alder Valley Regional,discharge_disposition 'unknown' is not recognized
+RL008-002,RL008,warning,Unknown or missing discharge disposition,1340,E001337,P01616,Fernhill Memorial,discharge_disposition is blank
+RL008-003,RL008,warning,Unknown or missing discharge disposition,1846,E001843,P00955,Alder Valley Regional,discharge_disposition is blank
+RL008-004,RL008,warning,Unknown or missing discharge disposition,2951,E002947,P00626,Eastgate Heart Institute,discharge_disposition 'discharged' is not recognized
+RL009-001,RL009,error,Admit or discharge date missing or unparseable,692,E000690,P00075,Dunmore Community,discharge_date is blank or not YYYY-MM-DD
+RL009-002,RL009,error,Admit or discharge date missing or unparseable,2512,E002509,P01239,Birchwood General,discharge_date is blank or not YYYY-MM-DD
+RL009-003,RL009,error,Admit or discharge date missing or unparseable,3212,E003208,P01415,Fernhill Memorial,discharge_date is blank or not YYYY-MM-DD
+RL010-001,RL010,warning,Sex differs from the patient's earlier rows,1480,E001477,P02088,Eastgate Heart Institute,sex M but F on this patient's first row with a sex
+RL010-002,RL010,warning,Sex differs from the patient's earlier rows,1554,E001551,P01408,Eastgate Heart Institute,sex M but F on this patient's first row with a sex
+RL010-003,RL010,warning,Sex differs from the patient's earlier rows,2848,E002845,P02208,Birchwood General,sex M but F on this patient's first row with a sex
