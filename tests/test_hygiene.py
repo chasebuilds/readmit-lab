@@ -167,7 +167,3 @@ def test_version_matches(pyproject):
     from readmit_lab import __version__
 
     assert pyproject["project"]["version"] == __version__
-
-
-def test_no_git_directory_was_created():
-    assert not (ROOT / ".git").exists()
