@@ -1,5 +1,7 @@
 # readmit-lab
 
+[![ci](https://github.com/chasebuilds/readmit-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/chasebuilds/readmit-lab/actions) ![python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue) ![license MIT](https://img.shields.io/badge/license-MIT-green)
+
 A hospital readmissions analyzer for data analysts. Feed it an encounter CSV. It builds
 index stays, finds 30-day unplanned readmissions, risk-adjusts them with a small logistic
 regression, and reports observed versus expected readmissions per facility and condition
@@ -7,10 +9,28 @@ group, with confidence intervals and small-cell suppression. It also flags rows 
 wrong (discharge before admit, overlapping stays, duplicate ids) so you can review them
 before you trust a number.
 
+**Who it's for:** quality analysts and data teams who need to see which facilities readmit more patients than a risk model expects, and which rows in an encounter extract need review first.
+
 **All data in this repository is synthetic.** The demo encounters are produced by a seeded
 generator in the repo. They describe no real patient, hospital or health system, and no
 protected health information (PHI) is used, stored or needed. Do not put real patient data
 into the demo folders, an issue or a pull request.
+
+![Overview of the readmissions report, light theme](docs/overview-light.png)
+
+![Data-quality flags table, dark theme](docs/flags-dark.png)
+
+[Live example report](https://chasebuilds.github.io/readmit-lab/example-report.html) (the committed demo, rendered from synthetic data).
+
+## What it answers
+
+Numbers below are from the committed synthetic demo.
+
+- Which facility readmits more than expected? Birchwood General: 178 observed vs 137.1 expected, O/E 1.30 (1.14-1.47), signal `above expected`.
+- Which facility does better than expected? Cedar Point Medical: O/E 0.67 (0.53-0.84).
+- How many index stays and 30-day unplanned readmissions are there? 3,418 index stays, 644 readmissions (18.8%).
+- Why are stays left out of the index count? 110 died in hospital, 69 left against medical advice, 30 transferred out.
+- Which rows need review before you trust a number? 46 data-quality flags across rules RL001 to RL010.
 
 - Stdlib only at runtime (Python 3.11+). The logistic regression is about 100 lines of plain
   Python (Newton-Raphson with a ridge penalty); no numpy, no pandas.
