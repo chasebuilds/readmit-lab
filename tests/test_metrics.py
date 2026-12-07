@@ -34,7 +34,7 @@ def two_facilities(**kw):
 
 def test_hand_worked_pooled_model():
     an = two_facilities()
-    p = (10 + 0.5) / (40 + 1)                    # pooled, smoothed readmission rate
+    p = 10 / 40                                  # pooled readmission rate
     a = row(an, "A")
     assert (a.n_index, a.observed) == (20, 4)
     assert a.expected == pytest.approx(20 * p)
@@ -80,7 +80,7 @@ def test_observed_and_expected_sum_to_totals():
     an = two_facilities()
     rows = [r for r in an.rows if r.group == ALL]
     assert sum(r.observed for r in rows) == an.totals["readmissions"] == 10
-    assert sum(r.expected for r in rows) == pytest.approx(10.5 / 41 * 40)
+    assert sum(r.expected for r in rows) == pytest.approx(10)
 
 
 def test_signals_above_and_below():

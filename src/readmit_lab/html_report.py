@@ -76,6 +76,7 @@ border-radius:999px;padding:4px 12px;font:inherit;font-size:12px;cursor:pointer}
 .filters button.on{background:var(--pill-on);color:var(--pill-on-ink)}
 svg text{fill:var(--ink);font:12px "Segoe UI",system-ui,sans-serif}
 svg .muted{fill:var(--muted)}
+.chart{display:block;min-width:640px}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin-top:8px}
 .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;
 vertical-align:-1px}
@@ -112,6 +113,20 @@ def _e(v: object) -> str:
     return escape(str(v), quote=True)
 
 
+def _thead(*cols: str) -> str:
+    """Column headers; a leading '#' marks a right-aligned numeric column."""
+    cells = "".join(
+        f'<th scope="col" class="n">{_e(c[1:])}</th>' if c.startswith("#")
+        else f'<th scope="col">{_e(c)}</th>' for c in cols)
+    return f"<thead><tr>{cells}</tr></thead>"
+
+
+MARKS = {"above expected": "▲", "below expected": "▼"}  # so colour is not the only cue
+FACILITY_HEAD = _thead("Facility", "Group", "#Index", "#Readm", "#Expected", "#Rate (CI)",
+                       "#O/E (CI)", "#ERR-style", "Signal")
+FLAG_HEAD = _thead("ID", "Severity", "Flag", "#Line", "Encounter", "Facility", "Detail")
+
+
 def _tiles(an: Analysis) -> str:
     t = an.totals
     items = [
@@ -132,9 +147,8 @@ def _exclusion_table(an: Analysis) -> str:
     rows = "".join(
         f'<tr><td>{_e(label)}</td><td class="n">{an.exclusions[key]:,}</td></tr>'
         for key, label in EXCLUSION_LABELS.items() if key in an.exclusions)
-    return ('<div class="scroll"><table><thead><tr><th>Stay is not an index stay because</th>'
-            '<th class="n">Stays</th></tr></thead><tbody>'
-            f'{rows or "<tr><td>none</td><td></td></tr>"}</tbody></table></div>')
+    return (f'<div class="scroll"><table>{_thead("Stay is not an index stay because", "#Stays")}'
+            f'<tbody>{rows or "<tr><td>none</td><td></td></tr>"}</tbody></table></div>')
 
 
 def _rule_table(an: Analysis) -> str:
@@ -143,21 +157,22 @@ def _rule_table(an: Analysis) -> str:
         n = sum(1 for f in an.flags if f.rule == rule)
         rows.append(f'<tr><td class="mono">{rule}</td><td>{_e(title)}</td>'
                     f'<td><span class="sev {sev}">{sev}</span></td><td class="n">{n}</td></tr>')
-    return ('<div class="scroll"><table><thead><tr><th>Rule</th><th>What</th><th>Severity</th>'
-            f'<th class="n">Flags</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
+    return (f'<div class="scroll"><table>{_thead("Rule", "What", "Severity", "#Flags")}'
+            f'<tbody>{"".join(rows)}</tbody></table></div>')
 
 
 def _forest(an: Analysis) -> str:
     rows = [r for r in an.rows if r.group == ALL]
     lo_axis, hi_axis = 0.4, 1.8
     label_w, plot_w, row_h = 190, 560, 30
-    width, height = label_w + plot_w + 120, row_h * len(rows) + 44
+    width, height = label_w + plot_w + 160, row_h * len(rows) + 44
 
     def x(v: float) -> float:
         v = min(max(v, lo_axis), hi_axis)
         return label_w + plot_w * (v - lo_axis) / (hi_axis - lo_axis)
 
-    parts = [f'<svg viewBox="0 0 {width} {height}" width="100%" role="img" '
+    parts = [f'<div class="scroll"><svg class="chart" viewBox="0 0 {width} {height}" '
+             'width="100%" role="img" '
              'aria-label="Observed over expected readmissions by facility, with intervals" '
              'xmlns="http://www.w3.org/2000/svg">']
     for tick in (0.5, 0.75, 1.0, 1.25, 1.5):
@@ -178,12 +193,16 @@ def _forest(an: Analysis) -> str:
                      f'stroke="{color}" stroke-width="3" stroke-linecap="round"/>')
         parts.append(f'<circle cx="{x(r.oe):.1f}" cy="{y}" r="6" fill="{color}"><title>'
                      f"O/E {num(r.oe)} {ci(r.oe_lo, r.oe_hi)}</title></circle>")
+        mark = MARKS.get(r.signal, "")
         parts.append(f'<text x="{label_w + plot_w + 14}" y="{y + 4}" class="muted">'
-                     f"{num(r.oe)} {ci(r.oe_lo, r.oe_hi)}</text>")
-    parts.append("</svg>")
+                     f"{num(r.oe)} {ci(r.oe_lo, r.oe_hi)}{' ' + mark if mark else ''}</text>")
+    parts.append("</svg></div>")
     return "".join(parts) + ('<div class="legend"><span>dot = observed / expected, line = interval '
                              "(Wilson on the observed rate, scaled by expected)</span>"
-                             '<span>1.0 = as many as the risk model expects</span></div>')
+                             '<span>1.0 = as many as the risk model expects</span>'
+                             f'<span>{MARKS["above expected"]} above expected, '
+                             f'{MARKS["below expected"]} below expected (interval excludes 1)'
+                             '</span></div>')
 
 
 def _facility_table(an: Analysis) -> str:
@@ -206,10 +225,7 @@ def _facility_table(an: Analysis) -> str:
                     f'<td class="mono">{_e(r.group)}</td>{cells}'
                     f'<td class="{cls}">{_e(r.signal)}</td></tr>')
     return (f'<div class="filters" id="gfilter">{buttons}</div><div class="scroll">'
-            '<table id="ftable"><thead><tr><th>Facility</th><th>Group</th>'
-            '<th class="n">Index</th><th class="n">Readm</th><th class="n">Expected</th>'
-            '<th class="n">Rate (CI)</th><th class="n">O/E (CI)</th><th class="n">ERR-style</th>'
-            f'<th>Signal</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
+            f'<table id="ftable">{FACILITY_HEAD}<tbody>{"".join(rows)}</tbody></table></div>')
 
 
 def _flag_table(an: Analysis) -> str:
@@ -223,15 +239,13 @@ def _flag_table(an: Analysis) -> str:
         f'<td class="mono">{_e(f.encounter_id)}</td><td>{_e(f.facility)}</td>'
         f'<td class="detail">{_e(f.message)}</td></tr>' for f in an.flags)
     return (f'<div class="filters" id="rfilter">{buttons}</div><div class="scroll">'
-            '<table id="flagtable"><thead><tr><th>ID</th><th>Severity</th><th>Flag</th>'
-            '<th class="n">Line</th><th>Encounter</th><th>Facility</th><th>Detail</th></tr>'
-            f'</thead><tbody>{rows}</tbody></table></div>')
+            f'<table id="flagtable">{FLAG_HEAD}<tbody>{rows}</tbody></table></div>')
 
 
 def _model_table(an: Analysis) -> str:
     groups = list(an.models)
     names = an.models[ALL].names[1:]
-    head = "".join(f'<th class="n">{_e(g)}</th>' for g in groups)
+    head = _thead("Term", *("#" + g for g in groups))
     rows = []
     for j, name in enumerate(names, start=1):
         cells = "".join(
@@ -241,8 +255,8 @@ def _model_table(an: Analysis) -> str:
     e_cells = "".join(f'<td class="n">{an.models[g].events:,}</td>' for g in groups)
     return ('<p class="note">Odds ratios from a ridge-penalized logistic regression fitted '
             "per group on all index stays. Association in synthetic data, not a clinical "
-            'finding.</p><div class="scroll"><table><thead><tr><th>Term</th>'
-            f'{head}</tr></thead><tbody>{"".join(rows)}<tr><td>index stays</td>{n_cells}</tr>'
+            f'finding.</p><div class="scroll"><table>{head}'
+            f'<tbody>{"".join(rows)}<tr><td>index stays</td>{n_cells}</tr>'
             f"<tr><td>readmissions</td>{e_cells}</tr></tbody></table></div>")
 
 

@@ -58,7 +58,9 @@ def fit(xs: list[list[float]], ys: list[int], names: tuple[str, ...], ridge: flo
     n, k = len(ys), len(names)
     events = sum(ys)
     if n and (n < min_n or events in (0, n)):
-        rate = (events + 0.5) / (n + 1.0)  # keeps the logit finite when events is 0 or n
+        # The plain rate makes expected sum to observed, as the fitted model does; smooth only
+        # when events is 0 or n, to keep the logit finite.
+        rate = events / n if 0 < events < n else (events + 0.5) / (n + 1.0)
         coefs = (math.log(rate / (1 - rate)),) + (0.0,) * (k - 1)
         return LogitModel(names, coefs, n, events, 0, True, False)
     if not n:

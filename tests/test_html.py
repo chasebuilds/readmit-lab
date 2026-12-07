@@ -78,6 +78,13 @@ def test_model_table_has_odds_ratios(html):
     assert "age_per_10y_from_65" in html and "Odds ratios" in html
 
 
+def test_accessibility_basics(html):
+    assert "<th>" not in html and "<th " not in html.replace('<th scope="col"', "")
+    assert 'role="img" aria-label=' in html
+    assert '<div class="scroll"><svg class="chart"' in html
+    assert "above expected, " in html  # the legend names the shape marks, not only colours
+
+
 def test_html_is_deterministic():
     b = Builder()
     b.add("P1")

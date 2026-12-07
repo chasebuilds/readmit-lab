@@ -92,8 +92,7 @@ def test_small_sample_falls_back_to_pooled_rate():
     m = fit(xs, ys, NAMES, min_n=50)
     assert not m.fitted
     assert m.coefs[1:] == (0.0, 0.0)
-    expect = (sum(ys) + 0.5) / (len(ys) + 1)
-    assert m.predict(xs[0]) == pytest.approx(expect)
+    assert m.predict(xs[0]) == pytest.approx(sum(ys) / len(ys))
 
 
 @pytest.mark.parametrize("y", [0, 1])
